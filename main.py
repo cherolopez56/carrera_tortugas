@@ -17,17 +17,17 @@ def jugar():
     f.dibujar_pista(SALIDA, META)
 
     # 2. Crear a Chispa, la jugadora: morada, en la salida, en el carril de abajo
-    jugadora = f.nueva_tortuga("#8E44AD", SALIDA, CARRILES[3])
+    jugadora = f.nueva_tortuga("#8E44AD", ____, ____)
 
     # 3. Crear la lista de rivales: una tortuga por carril, de los carriles 0, 1 y 2
-    rivales = []
+    rivales = ____
     colores_rivales = ["#E91E8C", "#5DADE2", "#58D68D"]
-    for i in range(3):
-        rival = f.nueva_tortuga(colores_rivales[i], SALIDA, CARRILES[i])
-        rivales.append(rival)
+    for i in range(____):
+        rival = f.nueva_tortuga(colores_rivales[i], SALIDA, ____)
+        ____
 
     # 4. Conectar las teclas a Chispa
-    f.activar_teclas(pantalla, jugadora, CARRILES)
+    f.activar_teclas(____)
 
     # 5. Bucle de prueba: solo dibuja la pantalla (en la clase 2 será la carrera)
     while True:
