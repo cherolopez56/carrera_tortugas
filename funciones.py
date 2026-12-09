@@ -102,31 +102,31 @@ def esperar_enter(pantalla):
 def nueva_tortuga(color, x, y):
     # Crea una tortuga de un color, sin rastro, en el punto (x, y)
     tortuga = turtle.Turtle()
-    tortuga.shape(____)
-    tortuga.color(____)
+    tortuga.shape("turtle")
+    tortuga.color(color)
     tortuga.penup()
-    tortuga.goto(____)
-    ____
+    tortuga.goto(x, y)
+    return tortuga
 
 
 def activar_teclas(pantalla, jugadora, carriles):
     # Avanzar: un paso al azar entre 10 y 30
     def avanzar():
-        jugadora.forward(____)
+        jugadora.forward(random.randint(10, 30))
 
     # Subir de carril, solo si no estamos en el de hasta arriba
     def subir():
-        if jugadora.ycor() < ____:
+        if jugadora.ycor() < carriles[0]:
             jugadora.sety(jugadora.ycor() + 100)
 
     # Bajar de carril, solo si no estamos en el de hasta abajo
     def bajar():
         if jugadora.ycor() > carriles[-1]:
-            jugadora.sety(____)
+            jugadora.sety(jugadora.ycor() - 100)
 
     pantalla.listen()
     pantalla.onkey(avanzar, "Right")
-    pantalla.onkey(avanzar, ____)
-    pantalla.onkey(____, "Up")
-    pantalla.onkey(____)
+    pantalla.onkey(avanzar, "space")
+    pantalla.onkey(subir, "Up")
+    pantalla.onkey(bajar, "Down")
 
