@@ -74,6 +74,38 @@ def desactivar_teclas(pantalla):
     for tecla in ["Right", "space", "Up", "Down"]:
         pantalla.onkey(None, tecla)
 
+def nueva_roca(x, y):
+    roca = turtle.Turtle()
+    roca.shape("circle")
+    roca.color("#7F8C8D")
+    roca.shapesize(1.3)
+    roca.penup()
+    roca.goto(x, y)
+    return roca
+
+
+def nueva_comida(x, y):
+    comida = nuevo_lapiz()
+    comida.emoji = random.choice(["🥬", "🍓", "🥕"])
+    poner_comida(comida, x, y)
+    return comida
+
+
+def poner_comida(comida, x, y):
+    # Borra la comida y la dibuja en su nuevo lugar
+    comida.clear()
+    comida.goto(x, y - 14)
+    comida.write(comida.emoji, align="center", font=("Arial", 20, "normal"))
+    comida.goto(x, y)
+
+
+def lanzar_confeti(pantalla):
+    lapiz = nuevo_lapiz()
+    colores = ["#E91E8C", "#8E44AD", "#F4D03F", "#58D68D", "#5DADE2"]
+    for i in range(60):
+        lapiz.goto(random.randint(-320, 320), random.randint(-200, 240))
+        lapiz.dot(random.randint(6, 14), random.choice(colores))
+    pantalla.update()
 
 enter_presionado = False
 
@@ -130,3 +162,15 @@ def activar_teclas(pantalla, jugadora, carriles):
     pantalla.onkey(subir, "Up")
     pantalla.onkey(bajar, "Down")
 
+# ---------- Clase 3 ----------
+def toca(a, b, distancia):
+    # Regresa True si las dos tortugas están más cerca que la distancia
+    ____
+
+
+def actualizar_marcador(marcador, energia, mochila):
+    marcador.clear()
+    marcador.goto(0, 235)
+    marcador.color("#8E44AD")
+    texto = "⚡ Energía: " + str(____) + "     🎒 Mochila: " + str(____)
+    marcador.write(texto, align="center", font=("Arial", 16, "bold"))

@@ -8,7 +8,9 @@ import funciones as f
 SALIDA = -260                     # x de la línea de salida
 META = 260                        # x de la línea de meta
 CARRILES = [150, 50, -50, -150]   # y de cada carril (de arriba a abajo)
-PASO_RIVAL = 3                    # NUEVO: el paso más grande de una rival
+PASO_RIVAL = 3                    # el paso más grande de una rival
+CUANTAS_ROCAS = 4                 # NUEVO
+CUANTAS_COMIDAS = 6               # NUEVO
 
 pantalla = f.nueva_pantalla(700, 560, "#FFF0F7", "Carrera de Tortugas")
 
@@ -27,41 +29,86 @@ def jugar():
         rival = f.nueva_tortuga(colores_rivales[i], SALIDA, CARRILES[i])
         rivales.append(rival)
 
-    # 4. NUEVO: cuenta regresiva y DESPUÉS conectar las teclas (¡sin trampa!)
-    f.cuenta_regresiva(____)
+    # NUEVO 3b. Rocas: CUANTAS_ROCAS en lugares al azar de la pista
+    rocas = []
+    for i in range(____):
+        x = random.randint(SALIDA + 80, META - 60)
+        y = ____
+        rocas.append(f.nueva_roca(x, y))
+
+    # NUEVO 3c. Comida: CUANTAS_COMIDAS en lugares al azar
+    comidas = []
+    for i in range(CUANTAS_COMIDAS):
+        x = random.randint(SALIDA + 80, META - 60)
+        y = random.choice(CARRILES)
+        ____
+
+    # NUEVO 3d. Energía, mochila y marcador
+    energia = ____
+    mochila = []
+    marcador = f.nuevo_lapiz()
+    f.actualizar_marcador(marcador, energia, mochila)
+
+    # 4. Cuenta regresiva y DESPUÉS conectar las teclas (¡sin trampa!)
+    f.cuenta_regresiva(pantalla)
     f.activar_teclas(pantalla, jugadora, CARRILES)
 
-    # 5. NUEVO: la carrera
+    # 5. La carrera
     ganadora = ""
-    jugando = ____
-    while ____:
+    jugando = True
+    while jugando:
         # 5a. Cada rival avanza un paso al azar entre 0 y PASO_RIVAL
-        for rival in ____:
-            rival.forward(____)
+        for rival in rivales:
+            rival.forward(random.randint(0, PASO_RIVAL))
             # Si una rival cruzó la meta, ganó ella
-            if rival.xcor() >= ____:
+            if rival.xcor() >= META:
                 ganadora = "rival"
-                ____
+                jugando = False
 
         # 5b. Si Chispa cruzó la meta, ¡ganamos!
-        if ____:
-            ganadora = ____
+        if jugadora.xcor() >= META:
+            ganadora = "jugadora"
+            jugando = False
+
+        # NUEVO 5c. ¿Chispa chocó con una roca?
+        for roca in rocas:
+            if f.toca(jugadora, ____, 25):
+                jugadora.backward(____)
+                energia = ____
+                roca.goto(random.randint(SALIDA + 80, META - 60), random.choice(CARRILES))
+                f.actualizar_marcador(marcador, energia, mochila)
+
+        # NUEVO 5d. ¿Chispa alcanzó comida?
+        for comida in ____:
+            if f.toca(jugadora, comida, 25):
+                energia = ____
+                ____
+                f.poner_comida(comida, random.randint(SALIDA + 80, META - 60), random.choice(CARRILES))
+                f.actualizar_marcador(marcador, energia, mochila)
+
+        # NUEVO 5e. Sin energía, perdemos
+        if energia <= ____:
+            ganadora = "sin energia"
             jugando = False
 
         pantalla.update()
         time.sleep(0.03)
 
-    # 6. NUEVO: el final
+    # 6. El final
     f.desactivar_teclas(pantalla)
-    if ganadora == ____:
+    if ganadora == "jugadora":
         f.escribir("¡GANASTE! 🏆", 0, 40, "#E91E8C", 40)
-    ____:
+        f.escribir("🎒 Comidas en la mochila: " + str(len(mochila)), 0, 0, "#8E44AD", 18)   # NUEVO
+        ____                                                    # NUEVO
+    elif ganadora == ____:
         f.escribir("¡Una rival llegó primero! 🐢💨", 0, 40, "#C0392B", 30)
+    else:
+        f.escribir(____, 0, 40, "#C0392B", 30)               # NUEVO
 
 
-# ---------- NUEVO: jugar una y otra vez ----------
+# ---------- Jugar una y otra vez ----------
 while True:
-    ____
+    jugar()
     f.esperar_enter(pantalla)
     pantalla.clear()
     pantalla = f.nueva_pantalla(700, 560, "#FFF0F7", "Carrera de Tortugas")
